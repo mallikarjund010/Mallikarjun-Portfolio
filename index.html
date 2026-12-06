@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duvvala Mallikarjun — Product Designer &amp; AI Prototyper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F2EFE9;
+      --ink: #1C1B18;
+      --ink-muted: #5C5952;
+      --border: #E5E0D8;
+      --accent: #C84B28;
+      --accent-soft: #FDF1ED;
+      --green: #1E6B47;
+      --green-soft: #ECF6F1;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      letter-spacing: -0.02em;
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .stat-value {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2.1rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--ink-muted);
+      max-width: 620px;
+      margin-bottom: 42px;
+    }
+
+    /* Featured Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: #C9C1B4;
+      box-shadow: 0 14px 34px rgba(28, 27, 24, 0.05);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+    }
+
+    .tag-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .project-highlights li {
+      font-size: 0.9rem;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .project-highlights li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .project-visual {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Interactive WorkKaro Simulator */
+    .sim-box {
+      background: #171614;
+      color: #FAF8F5;
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .sim-box h3 {
+      font-size: 2.2rem;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .sim-box p {
+      color: #C7C2B8;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .phone-frame {
+      background: #24221F;
+      border: 2px solid #3B3833;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #A59F94;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #35322D;
+    }
+
+    .voice-banner {
+      background: #2F2B26;
+      border: 1px solid #4A443B;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #F7D9CE;
+    }
+
+    .voice-banner strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #F08A6B;
+      margin-bottom: 4px;
+    }
+
+    .sim-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sim-btn {
+      width: 100%;
+      text-align: left;
+      background: #FAF8F5;
+      color: #1C1B18;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .sim-btn:hover {
+      background: #FDF1ED;
+      transform: translateX(3px);
+    }
+
+    .num-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sim-mini-btn {
+      background: transparent;
+      border: 1px solid #4A443B;
+      color: #D6D1C7;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .sim-mini-btn:hover {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .skill-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 22, 20, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 34px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--surface-muted);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-section {
+      margin-top: 18px;
+    }
+
+    .modal-section h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 820px) {
+      .project-card, .sim-box {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Duvvala Mallikarjun</span>
+      </a>
+      <nav>
+        <a href="#work">Case Studies</a>
+        <a href="#simulator">WorkKaro Simulator</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Hire for Internship</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="pulse"></span>
+          Open to Product Design (UI/UX) &amp; AI Prototyping Internships
+        </div>
+        <h1>Designing <em>accessible</em> digital products &amp; rapid interactive prototypes.</h1>
+        <p class="hero-sub">
+          I'm <strong>Duvvala Mallikarjun</strong>, a 3rd-year B.Tech Computer Science student at CMR Institute of Technology, Hyderabad (8.85 CGPA). I bridge user-centered UX design with prompt-driven prototyping to solve real-world problems in India.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore Case Studies</a>
+          <a href="#simulator" class="btn btn-outline">Try WorkKaro Voice Demo</a>
+          <a href="https://www.linkedin.com/in/mallikarjun-duvvala-3241a8376" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+          <a href="https://github.com/Mallikarjun1-2" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">8.85 / 10</div>
+            <div class="stat-label">B.Tech CSE CGPA · CMRIT Hyderabad</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Top 50 / 170+</div>
+            <div class="stat-label">Smart India Hackathon College Shortlist</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3 Languages</div>
+            <div class="stat-label">Hindi, Telugu &amp; English Voice-First UX</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0 → 1</div>
+            <div class="stat-label">Prompt-to-Prototype Product Execution</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="work">
+      <div class="container">
+        <div class="section-kicker">Selected Work</div>
+        <h2 class="section-title">Product Design &amp; Prototyping Case Studies</h2>
+        <p class="section-desc">
+          From voice-guided onboarding for daily-wage workers to AI-assisted identity verification, each project starts with user friction and ends with a testable workflow.
+        </p>
+
+        <div class="projects-grid">
+          <!-- WorkKaro -->
+          <article class="project-card">
+            <div>
+              <div class="project-meta">
+                <span class="tag tag-accent">Flagship Product</span>
+                <span class="tag">Voice-First UX</span>
+                <span class="tag">Freebuff &amp; Convex</span>
+              </div>
+              <h3>WorkKaro — Voice-First Daily-Wage Marketplace</h3>
+              <p>
+                A two-sided mobile marketplace connecting daily-wage workers and employers in India without relying on middlemen or requiring high digital literacy.
+              </p>
+              <ul class="project-highlights">
+                <li>Replaced text-heavy sign-up screens with sequential Hindi, Telugu &amp; English audio prompts paired with large 1-2-3 numbered buttons.</li>
+                <li>Deferred OS GPS permissions until post-registration with manual location fallback to prevent early drop-offs.</li>
+                <li>Designed an Arrival OTP handshake and Ready/Not-Ready toggle for on-site trust.</li>
+              </ul>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="openModal('workkaro')">Read Case Study</button>
+                <a href="#simulator" class="btn btn-outline">Test Live Flow ↓</a>
+              </div>
+            </div>
+            <div class="project-visual">
+              <div>
+                <span class="tag">UX Pivot Highlight</span>
+                <h4 style="margin-top:12px; font-size:1.05rem;">Why 1-2-3 Audio Navigation?</h4>
+                <p style="font-size:0.86rem; margin-top:6px;">
+                  Daily-wage workers often struggle with text forms and Android permission popups. Audio-first numbered choices mimic familiar phone IVR systems.
+                </p>
+              </div>
+              <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.82rem;">
+                <strong>Flow:</strong> Language Audio → Worker/Employer → Phone OTP → Profile → Deferred GPS
+              </div>
+            </div>
+          </article>
+
+          <!-- SIH Project -->
+          <article class="project-card">
+            <div>
+              <div class="project-meta">
+                <span class="tag tag-accent">SIH Top 50 / 170+ Teams</span>
+                <span class="tag">Trust &amp; Safety UX</span>
+                <span class="tag">Claude · Supabase · Firebase</span>
+              </div>
+              <h3>AI-Based Fake Identity &amp; Document Screening System</h3>
+              <p>
+                Built for Smart India Hackathon to detect synthetic identities, tampered documents, and fraudulent onboarding attempts through automated verification workflows.
+              </p>
+              <ul class="project-highlights">
+                <li>Designed clear risk-flagging states (Verified, Manual Review, High-Risk Tampering) for verification operators.</li>
+                <li>Prototyped end-to-end authentication and screening pipelines using Claude, Supabase, and Firebase.</li>
+                <li>Shortlisted among the Top 50 out of 170+ teams at CMR Institute of Technology.</li>
+              </ul>
+              <button class="btn btn-primary" onclick="openModal('sih')">Read Case Study</button>
+            </div>
+            <div class="project-visual">
+              <div>
+                <span class="tag">System Architecture</span>
+                <h4 style="margin-top:12px; font-size:1.05rem;">Multi-Layer Verification</h4>
+                <p style="font-size:0.86rem; margin-top:6px;">
+                  Combines document metadata inspection, AI anomaly scoring, and real-time database audit logs.
+                </p>
+              </div>
+              <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.82rem;">
+                <strong>Stack:</strong> Claude AI Workflows · Supabase · Firebase Auth &amp; Storage
+              </div>
+            </div>
+          </article>
+
+          <!-- Crop-Cure -->
+          <article class="project-card">
+            <div>
+              <div class="project-meta">
+                <span class="tag">AgriTech UX</span>
+                <span class="tag">Simplified Decision Flows</span>
+              </div>
+              <h3>Crop-Cure — Agricultural Disease Detection &amp; Advisory</h3>
+              <p>
+                A farmer-friendly mobile workflow helping growers identify crop diseases quickly and follow step-by-step treatment recommendations.
+              </p>
+              <ul class="project-highlights">
+                <li>Structured a low-friction photo capture to diagnosis flow tailored for rural smartphone users.</li>
+                <li>Prioritized visual clarity and concise treatment steps over dense agricultural jargon.</li>
+              </ul>
+              <button class="btn btn-outline" onclick="openModal('cropcure')">Read Case Study</button>
+            </div>
+            <div class="project-visual">
+              <div>
+                <span class="tag">Design Focus</span>
+                <h4 style="margin-top:12px; font-size:1.05rem;">Actionable Guidance</h4>
+                <p style="font-size:0.86rem; margin-top:6px;">
+                  Designed clear visual hierarchy so farmers immediately see disease severity, dosage, and preventive actions.
+                </p>
+              </div>
+              <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.82rem;">
+                <strong>Flow:</strong> Capture Leaf → Instant Diagnosis → Recommended Treatment
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive WorkKaro Simulator -->
+    <section id="simulator">
+      <div class="container">
+        <div class="sim-box">
+          <div>
+            <div class="section-kicker" style="color:#F08A6B;">Interactive UX Prototype</div>
+            <h3>Experience WorkKaro's Voice-First Onboarding</h3>
+            <p>
+              Test the exact 1-2-3 multilingual onboarding flow I designed for low-literacy workers. Click any numbered button on the phone screen to step through language selection, role choice, and deferred location access—complete with voice captions and browser speech synthesis.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" style="background:var(--accent);" onclick="speakCurrent()">🔊 Replay Voice Prompt</button>
+              <button class="btn btn-outline" style="background:transparent; color:#FFFFFF; border-color:#4A443B;" onclick="resetSim()">↺ Restart Flow</button>
+            </div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-header">
+              <span>WORKKARO · HYBRID VOICE UI</span>
+              <span id="sim-step-label">Step 1 of 4</span>
+            </div>
+            <div class="voice-banner">
+              <strong>🔊 Spoken Agent Prompt</strong>
+              <span id="sim-voice-text">
+                हिंदी के लिए 1 दबाएं • తెలుగు కోసం 2 నొక్కండి • Press 3 for English
+              </span>
+            </div>
+            <div class="sim-options" id="sim-options">
+              <!-- Populated by JS -->
+            </div>
+            <div class="sim-controls">
+              <button class="sim-mini-btn" onclick="speakCurrent()">🔊 Listen Again</button>
+              <button class="sim-mini-btn" onclick="resetSim()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-kicker">Capabilities</div>
+        <h2 class="section-title">Design, Prototyping &amp; Technical Stack</h2>
+        <p class="section-desc">
+          A combination of user-experience craft, AI-assisted rapid prototyping, and core computer science fundamentals.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h4>Product &amp; UX Design</h4>
+            <div class="skill-pills">
+              <span class="tag">User Flows</span>
+              <span class="tag">Wireframing</span>
+              <span class="tag">Information Architecture</span>
+              <span class="tag">Voice-First &amp; Accessibility UX</span>
+              <span class="tag">Usability Testing</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h4>Prototyping &amp; AI Tools</h4>
+            <div class="skill-pills">
+              <span class="tag">Figma</span>
+              <span class="tag">Freebuff</span>
+              <span class="tag">Claude</span>
+              <span class="tag">Prompt-to-Prototype</span>
+              <span class="tag">Notion</span>
+              <span class="tag">Canva</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h4>Technical &amp; Backend Literacy</h4>
+            <div class="skill-pills">
+              <span class="tag">Java</span>
+              <span class="tag">HTML</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Convex</span>
+              <span class="tag">Git &amp; GitHub</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h4>Languages</h4>
+            <div class="skill-pills">
+              <span class="tag">English (Fluent)</span>
+              <span class="tag">Telugu (Native)</span>
+              <span class="tag">Hindi (Working)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="border-bottom:none;">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">Get In Touch</div>
+            <h2 class="section-title" style="margin-bottom:8px;">Looking for a Product Design or Prototyping Intern?</h2>
+            <p style="color:var(--ink-muted); max-width:560px;">
+              Available for remote or Hyderabad-based Product Design (UI/UX), AI Prototyping, and Associate Product internships.
+            </p>
+            <div class="contact-details">
+              <button class="btn btn-primary" onclick="copyText('mallikarjund010@gmail.com', this)">📋 Copy Email: mallikarjund010@gmail.com</button>
+              <button class="btn btn-outline" onclick="copyText('+91 7989963157', this)">📞 +91 7989963157</button>
+              <a href="https://www.linkedin.com/in/mallikarjun-duvvala-3241a8376" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Duvvala Mallikarjun · Hyderabad, Telangana · Built to showcase user-first product thinking.
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBg(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Case Study Data
+    const caseStudies = {
+      workkaro: {
+        kicker: "Flagship Case Study · Product Design & AI Prototyping",
+        title: "WorkKaro — Voice-First Daily-Wage Workforce Marketplace",
+        problem: "India's daily-wage workers (masons, painters, helpers, agricultural laborers) rely on physical labour chowks and middlemen. Conventional job apps fail them because of text-heavy forms, confusing English interfaces, and premature Android GPS permission popups.",
+        solution: "Designed a hybrid voice-first mobile experience that speaks instructions sequentially in Hindi, Telugu, and English while displaying large 1-2-3 numbered buttons. Deferred OS location permissions until after language selection and phone OTP verification, with a manual location fallback.",
+        outcome: "Built an end-to-end interactive prototype using Freebuff and Convex covering dual-sided onboarding, Worker Ready status toggles, live job tracking, and Arrival OTP verification."
+      },
+      sih: {
+        kicker: "Smart India Hackathon · Top 50 / 170+ Teams",
+        title: "AI-Based Fake Identity & Document Screening System",
+        problem: "Digital platforms and institutions face increasing risks from forged identity cards, manipulated documents, and synthetic user accounts that bypass basic manual checks.",
+        solution: "Collaborated in a hackathon team to design and prototype an AI-assisted screening pipeline that flags manipulated documents, scores identity risk levels, and routes suspicious submissions for clear operator review.",
+        outcome: "Prototyped authentication, document upload, and verification workflows using Claude, Supabase, and Firebase—earning a Top 50 shortlist out of 170+ competing teams at CMR Institute of Technology."
+      },
+      cropcure: {
+        kicker: "AgriTech UX Case Study",
+        title: "Crop-Cure — Agricultural Disease Detection & Advisory",
+        problem: "Smallholder farmers often lose crop yield when plant diseases are misidentified or when treatment advice is buried in complex agricultural manuals.",
+        solution: "Designed a streamlined mobile interface focused on visual clarity—guiding farmers from capturing a leaf photo to viewing clear disease identification and step-by-step treatment actions.",
+        outcome: "Created a clean, low-friction decision flow prioritizing accessibility and fast comprehension in outdoor field conditions."
+      }
+    };
+
+    function openModal(key) {
+      const data = caseStudies[key];
+      if (!data) return;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="section-kicker">${data.kicker}</div>
+        <h3 style="font-size:2rem; margin-bottom:14px;">${data.title}</h3>
+        <div class="modal-section">
+          <h4>1. The Problem</h4>
+          <p style="color:var(--ink-muted); font-size:0.95rem;">${data.problem}</p>
+        </div>
+        <div class="modal-section">
+          <h4>2. UX &amp; Product Solution</h4>
+          <p style="color:var(--ink-muted); font-size:0.95rem;">${data.solution}</p>
+        </div>
+        <div class="modal-section">
+          <h4>3. Prototype &amp; Impact</h4>
+          <p style="color:var(--ink-muted); font-size:0.95rem;">${data.outcome}</p>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    }
+
+    // WorkKaro Interactive Simulator
+    let simState = { step: 1, lang: 'en', role: 'worker' };
+
+    const copyByLang = {
+      hi: {
+        rolePrompt: "आप क्या करना चाहते हैं? काम के लिए 1 दबाएं, वर्कर रखने के लिए 2 दबाएं।",
+        opt1: "मुझे काम चाहिए (Worker)",
+        opt2: "मुझे वर्कर चाहिए (Employer)",
+        gpsPrompt: "पास के काम दिखाने के लिए लोकेशन चालू करें, या मैन्युअल रूप से अपना क्षेत्र चुनें।",
+        gpsBtn1: "GPS लोकेशन अनुमति दें",
+        gpsBtn2: "मैन्युअल रूप से क्षेत्र चुनें (Fallback)",
+        donePrompt: "आपका प्रोफ़ाइल तैयार है! अब आप 'Ready' बटन दबाकर पास के काम देख सकते हैं।"
+      },
+      te: {
+        rolePrompt: "మీరు ఏమి చేయాలనుకుంటున్నారు? పని కోసం 1 నొక్కండి, వర్కర్ల కోసం 2 నొక్కండి.",
+        opt1: "నాకు పని కావాలి (Worker)",
+        opt2: "నాకు వర్కర్లు కావాలి (Employer)",
+        gpsPrompt: "దగ్గరలోని పనులు చూపించడానికి లొకేషన్ అనుమతించండి లేదా మీ ప్రాంతాన్ని ఎంచుకోండి.",
+        gpsBtn1: "GPS లొకేషన్ అనుమతించండి",
+        gpsBtn2: "ప్రాంతాన్ని మాన్యువల్‌గా ఎంచుకోండి",
+        donePrompt: "మీ ప్రొఫైల్ సిద్ధంగా ఉంది! ఇప్పుడు 'Ready' నొక్కి దగ్గరలోని పనులను చూడండి."
+      },
+      en: {
+        rolePrompt: "What do you want to do? Press 1 if you want work, press 2 if you want workers.",
+        opt1: "I want work (Worker Registration)",
+        opt2: "I want workers (Employer Posting)",
+        gpsPrompt: "Allow location access to discover nearby jobs, or choose your area manually.",
+        gpsBtn1: "Allow GPS Location Access",
+        gpsBtn2: "Select Area Manually (No-GPS Fallback)",
+        donePrompt: "Onboarding complete! Tap 'Worker Ready' to receive nearby job alerts with Arrival OTP protection."
+      }
+    };
+
+    function renderSim() {
+      const stepLabel = document.getElementById('sim-step-label');
+      const voiceText = document.getElementById('sim-voice-text');
+      const optionsEl = document.getElementById('sim-options');
+      const t = copyByLang[simState.lang];
+
+      if (simState.step === 1) {
+        stepLabel.textContent = "Step 1 of 4 · Language";
+        voiceText.textContent = "हिंदी के लिए 1 दबाएं • తెలుగు కోసం 2 నొక్కండి • Press 3 for English";
+        optionsEl.innerHTML = `
+          <button class="sim-btn" onclick="chooseLang('hi')"><span class="num-pill">1</span> हिन्दी (Hindi)</button>
+          <button class="sim-btn" onclick="chooseLang('te')"><span class="num-pill">2</span> తెలుగు (Telugu)</button>
+          <button class="sim-btn" onclick="chooseLang('en')"><span class="num-pill">3</span> English</button>
+        `;
+      } else if (simState.step === 2) {
+        stepLabel.textContent = "Step 2 of 4 · Role";
+        voiceText.textContent = t.rolePrompt;
+        optionsEl.innerHTML = `
+          <button class="sim-btn" onclick="chooseRole('worker')"><span class="num-pill">1</span> ${t.opt1}</button>
+          <button class="sim-btn" onclick="chooseRole('employer')"><span class="num-pill">2</span> ${t.opt2}</button>
+        `;
+      } else if (simState.step === 3) {
+        stepLabel.textContent = "Step 3 of 4 · Deferred GPS";
+        voiceText.textContent = t.gpsPrompt;
+        optionsEl.innerHTML = `
+          <button class="sim-btn" onclick="finishSim()"><span class="num-pill">1</span> ${t.gpsBtn1}</button>
+          <button class="sim-btn" onclick="finishSim()"><span class="num-pill">2</span> ${t.gpsBtn2}</button>
+        `;
+      } else {
+        stepLabel.textContent = "Step 4 of 4 · Ready";
+        voiceText.textContent = t.donePrompt;
+        optionsEl.innerHTML = `
+          <button class="sim-btn" style="background:#ECF6F1; color:#1E6B47;" onclick="resetSim()">
+            <span class="num-pill" style="background:#1E6B47;">✓</span> Onboarding Complete — Tap to Restart
+          </button>
+        `;
+      }
+    }
+
+    function speakText(text, langCode) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode === 'hi' ? 'hi-IN' : langCode === 'te' ? 'te-IN' : 'en-IN';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrent() {
+      const text = document.getElementById('sim-voice-text').textContent;
+      speakText(text, simState.step === 1 ? 'en' : simState.lang);
+    }
+
+    function chooseLang(lang) {
+      simState.lang = lang;
+      simState.step = 2;
+      renderSim();
+      speakCurrent();
+    }
+
+    function chooseRole(role) {
+      simState.role = role;
+      simState.step = 3;
+      renderSim();
+      speakCurrent();
+    }
+
+    function finishSim() {
+      simState.step = 4;
+      renderSim();
+      speakCurrent();
+    }
+
+    function resetSim() {
+      simState = { step: 1, lang: 'en', role: 'worker' };
+      renderSim();
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = "✓ Copied!";
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    }
+
+    renderSim();
+  </script>
+</body>
+</html>
